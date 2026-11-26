@@ -47,7 +47,7 @@ A versão publicada no GitHub Pages permite navegar pelo site, consultar o card�
 
 A finalização dos pedidos e o armazenamento no banco de dados estão disponíveis em ambiente local, pois o GitHub Pages não executa servidores em C.
 
-• Projeto acadêmico
+• Projeto acadêmico:
 
 - Instituição: Universidade Paulista (UNIP)
 - Curso: Análise e Desenvolvimento de Sistemas
