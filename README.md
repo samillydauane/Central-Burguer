@@ -58,4 +58,3 @@ A finalização dos pedidos e o armazenamento no banco de dados estão disponív
 • Objetivo de aprendizado:
   
 Aplicar conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e integração entre sistemas na construção de uma aplicação funcional.
-Aplicar conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e integração entre sistemas na construção de uma aplicação funcional.
