@@ -1,0 +1,906 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central Burguer</title>
+</head>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background-color: #151515;
+        color: white;
+    }
+    header {
+        background-color: #151515;
+        padding: 20px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid #174C35
+    }
+    header h1 {
+        color: #C92D32;
+        font-size: 25px;
+        margin: 0;
+    }
+    nav {
+        display: flex;
+        gap: 25px;
+    }
+    nav a {
+        color: #D9A928;
+        text-decoration: none;
+        font-size: 16px;
+    }
+    nav a:hover {
+        color: #C92D32;
+    }
+
+        #abrir-carrinho {
+            background-color: #C92D32;
+            color: white;
+            border: none;
+            padding: 10px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .adicionar-carrinho {
+            background-color: #174C35;
+            color: white;
+            border: none;
+            padding: 10px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+            width: 100%;
+            margin-top: 10px;
+        }
+
+        .adicionar-carrinho:hover {
+            background-color: #C92D32;
+        
+
+    }
+
+    /* TELA PRINCIPAL*/
+    .principal {
+        min-height: 520px;
+        padding: 60px 8%;
+        display: flex;
+        align-items: center;
+
+        background: 
+        linear-gradient(
+            90deg,
+            rgba(17, 17, 17, 0.96),
+            rgba(17, 17, 17, 0.65),
+            rgba(17, 17, 17, 0.20)
+        ),
+        url("https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=1600&q=85");
+
+        background-size: cover;
+        background-position: center;
+    }
+    .conteudo-principal {
+        max-width: 600px;
+    }
+    .subtitulo {
+        color: #D9A928;
+        font-size: 14px;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+    .principal h2 span{
+        color: #C92D32;
+    }
+    .descricao {
+        color: #eeeeee;
+        font-size: 17px;
+        line-height: 1.8;
+        max-width: 480px;
+    }
+    .botao {
+        display: inline-block;
+        margin-top: 20px;
+        padding: 16px 24px;
+        background-color: #C92D32;
+        color: white;
+        text-decoration: none;
+        font-weight: bold;
+        border-radius: 5px;
+        transition: 0.3s;
+    }
+    .botao:hover {
+        background-color: #D9A928;
+        color: #151515;
+
+    }
+
+    /* SEÇÃO DO CARDAPIO */
+
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .secao.cardapio {
+        padding: 80px 8%;
+        text-align: center;
+        background-color: #174C35;
+        color: #ffffff;
+    }
+
+    .secao.cardapio .subtitulo {
+        color: #D9A928;
+        font-size: 13px;
+        font-weight: bold;
+        letter-spacing: 3px;
+    }
+
+    .secao.cardapio h2 {
+        color: #ffffff;
+        font-size: 38px;
+        margin: 18px 0;
+    }
+
+    .texto-cardapio {
+        max-width: 550px;
+        margin: 0 auto;
+        font-size: 16px;
+        line-height: 1.8;
+        color: #eeeeee;
+    }
+
+    /* Organização dos cards do cardapio */
+    .lista-hamburgueres {
+        display:grid;
+        grid-template-columns: repeat(3,minmax(0, 1fr));
+        gap:25px;
+        width: 100%;
+        max-width: 1100px;
+        margin: 40px auto 0;
+    }
+
+    .hamburguer {
+        grid-column: auto;
+    }
+    
+    /* Centralizar a agua mineral */
+    #bebidas .hamburguer:nth-child(4) {
+        grid-column: 2;
+    }
+
+    /* Aparencia de cada hamburguer */
+    .hamburguer {
+        background-color: #ffffff;
+        color: #151515;
+        border-radius: 12px;
+        overflow: hidden;
+        text-align: center;
+        padding-bottom: 22px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        transition: transform 0.3s ease;
+    }
+
+    /* Efeito ao passar o mouse */
+    .hamburguer:hover {
+        transform: translateY(-6px);
+        
+    }
+    
+    /* Fotos com tamanho unifrme */
+    .hamburguer img {
+        width: 100%;
+        height: 200px;
+        object-fit: contain;
+        display: block;
+        background-color: #ffffff;
+        padding: 10px;
+        box-sizing: border-box;
+    }
+
+    /* Nome do hamburguer */
+    .hamburguer h3 {
+        font-size: 21px;
+        margin: 18px 12px 10px;
+        color: #174C35;
+    }
+
+    /* Descrição */
+    .hamburguer p {
+        font-size: 14px;
+        line-height: 1.6;
+        margin: 0 15px 15px;
+        min-height: 45px;
+    }
+
+    /* Preço */
+    .hamburguer span{
+        display: inline-block;
+        color: #174C35;
+        font-size: 20px;
+        font-weight: bold;
+    }
+
+    #painel-carrinho {
+        display: none;
+        position: fixed;
+        top: 0;
+        right: 0;
+        width: 350px;
+        height: 100%;
+        background-color: #151515;
+        color: white;
+        z-index: 1000;
+        padding: 25px;
+        box-sizing: border-box;
+        border-left: 3px solid #174C35;
+
+        box-shadow: -5px 0 20px rgba(   0, 0, 0, 0.5);
+        overflow-y: auto;
+    }
+
+    #itens-carrinho button {
+        background-color: #D9A928;
+        color: #151515;
+        border: none;
+        width: 28px;
+        height: 28px;
+        border-radius: 5px;
+        font-weight: bold;
+        cursor: pointer;
+        margin: 0 3px;
+    }
+
+    #itens-carrinho button:hover {
+        background-color: #C92D32;
+        color: white;
+    }
+
+    #painel-carrinho h2 {
+        color: #D9A928;
+        text-align: center;
+        margin-bottom: 30px;
+        font-size: 26px;
+    }
+
+    #painel-carrinho p{
+        border-bottom: 1px solid #174C35;
+        padding: 15px 0;
+        line-height: 2;
+        font-size: 14px;
+    }
+
+    #painel-carrinho #total-carrinho {
+        color: #D9A928;
+        font-weight: bold;
+        font-size: 20px;
+    }
+
+    #fechar-carrinho {
+        position: absolute;
+        top: 20px;
+        right: 20px;
+        background-color: #C92D32;
+        color: white;
+        border: none;
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        font-size: 18px;
+        cursor: pointer;
+    }
+
+    #fechar-carrinho:hover {
+        background-color: #D9A928;
+        color: #151515;
+    }
+
+    #itens-carrinho p{
+        display: block;
+        line-height: 2;
+        padding: 15px 0;
+        border-bottom: 1px solid #174C35;
+    }
+
+    .item-carrinho {
+        background-color: #202020;
+        padding: 15px;
+        margin-bottom: 15px;
+        border-radius: 8px;
+        border: 1px solid #174C35;
+    }
+
+    .item-carrinho > strong {
+        display: block;
+        color: #D9A928;
+        margin-bottom: 12px;
+        font-size: 16px;
+    }
+
+    .controles-carrinho {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        flex-wrap: wrap;
+    }
+
+    .controles-carrinho button {
+        width: 30px;
+        height: 30px;
+        border: none;
+        border-radius: 5px;
+        background-color: #D9A928;
+        color: #151515;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+    .controles-carrinho strong {
+        color: white;
+    }
+
+    #finalizar-pedido {
+        width: 100%;
+        padding: 14px;
+        margin-top: 20px;
+        background-color: #C92D32;
+        color: white;
+        border: none;
+        border-radius: 6px;
+        font-weight: bold;
+        font-size: 15px;
+        cursor: pointer;
+    }
+
+    #finalizar-pedido:hover {
+        background-color: #174C35;
+    }
+
+    #abrir-carrinho {
+        position: relative;
+        background-color: #C92D32;
+        color: white;
+        border: none;
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        cursor: pointer;
+        font-size: 22px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    #contador-carrinho {
+        position: absolute;
+        top: -5px;
+        right: -5px;
+        background-color: #D9A928;
+        color: #151515;
+        min-width: 20px;
+        height: 20px;
+        padding: 2px;
+        box-sizing: border-box;
+        font-size: 11px;
+        font-weight: bold;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    /* ADAPTAÇÃO PARA CELULARES E TABLETS */
+
+    @media (max-width: 768px) {
+        header {
+            padding: 20px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        nav {
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .lista-hamburgueres {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 15px;
+        }
+
+        .principal {
+            min-height: 400px;
+            padding: 50px 5%;
+        }
+
+        #painel-carrinho {
+            width: min(100%, 350px);
+        }
+    }
+
+    @media (max-width: 480px) {
+        header {
+            flex-direction: column;
+            align-items: center;
+        }
+
+        nav {
+            justify-content: center;
+        }
+
+        .lista-hamburgueres {
+            grid-template-columns: 1fr;
+        }
+
+        #bebidas .hamburguer:nth-child(4) {
+            grid-column: auto;
+        }
+
+        .secao.cardapio h2 {
+            font-size: 30px;
+        }
+
+        .hamburguer img {
+            height: 190px;
+        }
+    }
+
+    #voltar-topo {
+        position: fixed;
+        bottom: 25px;
+        right: 25px;
+        background-color: #C92D32;
+        color: white;
+        border: none;
+        width: 45px;
+        height: 45px;
+        border-radius: 50%;
+        font-size: 28px;
+        cursor: pointer;
+        z-index: 999;
+    }
+
+    /* CHATBOT CENTRAL BURGUER */
+
+#chatbot-container {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    font-family: Arial, sans-serif;
+}
+
+#abrir-chatbot {
+    background-color: #C92D32;
+    color: white;
+    border: none;
+    border-radius: 30px;
+    padding: 15px 22px;
+    cursor: pointer;
+    font-size: 15px;
+    font-weight: bold;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+}
+
+#janela-chatbot {
+    position: absolute;
+    bottom: 65px;
+    right: 0;
+    width: 330px;
+    max-width: calc(100vw - 40px);
+    background-color: #151515;
+    border: 2px solid #174C35;
+    border-radius: 15px;
+    overflow: hidden;
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.6);
+}
+
+#cabecalho-chatbot {
+    background-color: #174C35;
+    color: white;
+    padding: 15px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: bold;
+}
+
+#fechar-chatbot {
+    background: none;
+    border: none;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+}
+
+#mensagens-chatbot {
+    height: 220px;
+    overflow-y: auto;
+    padding: 15px;
+    color: white;
+    font-size: 14px;
+    line-height: 1.5;
+}
+
+#mensagens-chatbot p {
+    background-color: #252525;
+    padding: 10px;
+    border-radius: 10px;
+    margin: 8px 0;
+}
+
+#opcoes-chatbot {
+    padding: 12px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    border-top: 1px solid #174C35;
+}
+
+#opcoes-chatbot button {
+    background-color: #D9A928;
+    color: #151515;
+    border: none;
+    border-radius: 8px;
+    padding: 10px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+#opcoes-chatbot button:hover {
+    background-color: #C92D32;
+    color: white;
+}
+
+</style>
+<body>
+<header>
+    <h1>CENTRAL BURGUER</h1>
+
+    <nav>
+        <a href="#inicio">Inicio</a>
+        <a href="historia.html">Nossa história</a>
+
+        <button type="button"
+        id="abrir-carrinho">
+        🛒
+    <span id="contador-carrinho">0</span></button>
+    </nav>
+</header> 
+<section id="inicio" class="principal">
+    <div class="conteudo-principal">
+        <p class="subtitulo">TRADIÇÃO DESDE MAIO DE 1993</p>
+        <h2>
+            O SABOR QUE<br>
+            <span>FAZ HISTÓRIA.</span>
+        </h2>
+        <p class="descricao">
+            Há mais de três décadas, criando momentos especiais com hamburgueres irresistiveis.
+            Tradição, qualidade e inovação em cada mordida.
+        </p>
+
+        <a href="#cardapio" class="botao"> CONHEÇA NOSSO CARDÁPIO ↓ </a>
+    </div>
+
+</section>
+<section id="cardapio" class="secao cardapio">
+
+<p class="subtitulo">O SABOR DA NOSSA HISTÓRIA</p>
+
+<h2>Nosso cardápio</h2>
+
+<p class="texto-cardapio">
+    Conheça os clássicos que fazem parte da tradição 
+    do Central Burguer e encontre seu próximo favorito.
+</p>
+
+<div class="lista-hamburgueres">
+    <div class="hamburguer">
+        <img
+        src="imagens/central-classico.jpg" alt="Central Classico">
+        <h3>Central Clássico</h3>
+        <p>Pão, carne bovina, queijo, alface, tomate e molho especial.</p>
+        <span>R$22,90</span>
+
+        <button class="adicionar-carrinho" onclick="adicionarCarrinho(1, this)">
+            ADICIONAR CARRINHO
+        </button>
+</div>
+
+<div class="hamburguer">
+    <img
+    src="imagens/central-bacon.jpg" alt="Central Bacon">
+    <h3>Central Bacon</h3>
+    <p>Pão, duas carne bovina, queijo, cheddar e bacon crocante.</p>
+    <span>R$ 27,90</span>
+
+    <button class="adicionar-carrinho" onclick="adicionarCarrinho(2, this)">
+        ADICIONAR CARRINHO
+    </button>
+</div>
+
+<div class="hamburguer">
+    <img
+    src="imagens/central-duplo.jpg" alt="Central Duplo">
+    <h3>Central Duplo</h3>
+    <p>Pão, duas carnes bovinas, queijo derretido e molho especial.</p>
+    <span>R$ 29,90</span>
+
+    <button class="adicionar-carrinho" onclick="adicionarCarrinho(3, this)">
+        ADICIONAR CARRINHO
+    </button>
+</div>
+
+<div class="hamburguer">
+    <img
+    src="imagens/central-cheddar.avif" alt="Central Cheddar">
+    <h3>Central Cheddar</h3>
+    <p> Pão, duas carne bovina, cheddar, cremoso e cebola caramelizada.</p>
+    <span>R$26,90</span>
+
+    <button class="adicionar-carrinho" onclick="adicionarCarrinho(4, this)">
+        ADICIONAR CARRINHO
+    </button>
+</div>
+
+<div class="hamburguer">
+    <img
+    src="imagens/central-especial.png" alt="Central Especial">
+    <h3>Central Especial</h3>
+    <p>Pão, carne bovina, queijo, bacon, batata palha, cheddar, salada e molho especial.</p>
+    <span>R$39,90</span>
+
+    <button class="adicionar-carrinho" onclick="adicionarCarrinho(5, this)">
+        ADICIONAR CARRINHO
+    </button>
+    </div>
+
+
+<div class="hamburguer">
+    <img src="imagens/hamburguer-vegetariano.jpg" alt="Central Vegetariano">
+    <h3>Central Vegetariano</h3>
+    <p>Pãp, hamburguer vegetal, queijo, alface, tomate e molho especial.</p>
+    <span>R$ 25,90</span>
+
+    <button class="adicionar-carrinho" onclick="adicionarCarrinho(6, this)">
+        ADICIONAR CARRINHO
+    </button>
+</div>
+
+
+</section>
+
+<!-- SEÇÃO DAS BEBIDAS -->
+ <section id="bebidas" class="secao cardapio">
+
+    <p class="subtitulo">PARA ACOMPANHAR</p>
+
+    <H2>Nossas bebidas</H2>
+
+    <p class="texto-cardapio">
+        Refresque seu momento e deixe sua experiência ainda mais saborosa.
+    </p>
+
+    <div class="lista-hamburgueres">
+
+        <div class="hamburguer">
+            <img src="imagens/coca-cola.webp" alt="Coca-Cola">
+            <h3>Coca-Cola</h3>
+            <p>Refrigerante Coca-Cola em lata de 350 ml.</p>
+            <span>R$ 6,00</span>
+
+            <button class="adicionar-carrinho" onclick="adicionarCarrinho(7, this)">
+                ADICIONAR CARRINHO
+            </button>
+        </div>
+
+        <div class="hamburguer">
+            <img src="imagens/guarana-antartica.webp" alt="Guarana Antartica">
+            <h3>Guaraná Antarctica</h3>
+            <p>Refrigerante Guaraná Antarctica em lata de 350 ml.</p>
+            <span>R$ 6,00</span>
+
+            <button class="adicionar-carrinho" onclick="adicionarCarrinho(8, this)">
+                ADICIONAR CARRINHO
+            </button>
+        </div>
+
+        <div class="hamburguer">
+            <img src="imagens/fanta-laranja.webp" alt="Fanta Laranja">
+            <h3>Fanta Laranja</h3>
+            <p>Refrigerante Fanta Laranja em lata de 350 ml.</p>
+            <span>R$ 6,00</span>
+
+            <button class="adicionar-carrinho" onclick="adicionarCarrinho(9, this)">
+                ADICIONAR CARRINHO
+            </button>
+        </div>
+
+        <div class="hamburguer">
+            <img src="imagens/agua-mineral.png" alt="Agua Mineral">
+            <h3>Água Mineral</h3>
+            <p>Água Mineral em garrafa de 500 ml.</p>
+            <span>R$3,00</span>
+
+            <button class="adicionar-carrinho" onclick="adicionarCarrinho(10, this)">
+                ADICIONAR CARRINHO
+            </button>
+        </div>
+
+    </div>
+
+
+ </section>
+
+ <div id="painel-carrinho">
+    <h2>Meu carrinho</h2>
+    <button type="button"
+    id="fechar-carrinho">✕</button>
+    <div id="itens-carrinho"></div>
+    <p>Total: <span 
+        id="total-carrinho">R$ 0,00</span></p>
+
+        <button type="button"
+        id="finalizar-pedido"> FINALIZAR PEDIDO </button>
+ </div>
+
+ <button id="voltar-topo" title="Voltar ao início">
+    ↑
+ </button>
+
+ <script src="carrinho.js"></script>
+
+ <!-- Chatbot Central Burguer -->
+<div id="chatbot-container">
+    <button id="abrir-chatbot" type="button">💬 Atendimento</button>
+
+    <div id="janela-chatbot" style="display: none;">
+        <div id="cabecalho-chatbot">
+            <span>🍔 Central Burguer</span>
+            <button id="fechar-chatbot" type="button">✕</button>
+        </div>
+
+        <div id="mensagens-chatbot">
+            <p>Olá! Bem-vindo ao Central Burguer! 🍔</p>
+            <p>Como posso ajudar você hoje?</p>
+        </div>
+
+        <div id="consulta-pedido-chatbot" style="display: none; padding: 12px;">
+    <label for="numero-pedido-chatbot">
+        Digite o número do seu pedido:
+    </label>
+
+    <input
+        type="number"
+        id="numero-pedido-chatbot"
+        min="1"
+        placeholder="Ex: 1"
+        style="width: 100%; box-sizing: border-box; padding: 10px; margin-top: 8px;"
+    >
+
+    <button
+        type="button"
+        id="buscar-pedido-chatbot"
+        style="margin-top: 10px; padding: 10px; background: #D9A928; border: none; border-radius: 8px; cursor: pointer;"
+    >
+        Consultar pedido
+    </button>
+</div>
+
+        <div id="opcoes-chatbot">
+            <button type="button" data-opcao="1">Fazer pedido</button>
+            <button type="button" data-opcao="2">Consultar pedido</button>
+            <button type="button" data-opcao="3">Horário de atendimento</button>
+            <button type="button" data-opcao="4">Sair</button>
+        </div>
+    </div>
+</div>
+
+<script>
+    const abrirChatbot = document.getElementById("abrir-chatbot");
+    const botaoBuscarPedido = document.getElementById("buscar-pedido-chatbot");
+const campoNumeroPedido = document.getElementById("numero-pedido-chatbot");
+
+botaoBuscarPedido.addEventListener("click", async function() {
+    const numero = campoNumeroPedido.value.trim();
+
+    if (!/^[1-9]\d*$/.test(numero)) {
+        alert("Digite um número de pedido válido!");
+        return;
+    }
+
+    try {
+        const resposta = await fetch(
+            "http://127.0.0.1:8080/consultar-pedido?id=" + numero
+        );
+
+        const texto = await resposta.text();
+
+        const mensagem = document.createElement("p");
+        mensagem.textContent = texto;
+
+        document.getElementById("mensagens-chatbot").appendChild(mensagem);
+
+        document.getElementById("mensagens-chatbot").scrollTop =
+            document.getElementById("mensagens-chatbot").scrollHeight;
+
+    } catch (erro) {
+        alert("Não foi possível consultar o pedido. Verifique se o servidor está ligado.");
+    }
+});
+
+    const fecharChatbot = document.getElementById("fechar-chatbot");
+    const janelaChatbot = document.getElementById("janela-chatbot");
+    const mensagensChatbot = document.getElementById("mensagens-chatbot");
+
+    abrirChatbot.addEventListener("click", function() {
+        janelaChatbot.style.display = "block";
+    });
+
+    fecharChatbot.addEventListener("click", function() {
+        janelaChatbot.style.display = "none";
+    });
+
+    document.querySelectorAll("#opcoes-chatbot button").forEach(function(botao) {
+        botao.addEventListener("click", async function() {
+            const opcao = botao.getAttribute("data-opcao");
+
+            if (opcao === "2") {
+    const campoConsulta = document.getElementById("consulta-pedido-chatbot");
+
+    campoConsulta.style.display = "block";
+}
+
+            const mensagemCliente = document.createElement("p");
+            mensagemCliente.textContent = botao.textContent;
+            mensagensChatbot.appendChild(mensagemCliente);
+
+            try {
+                const resposta = await fetch(
+                    "http://127.0.0.1:8080/chatbot?opcao=" + opcao
+                );
+
+                if (!resposta.ok) {
+                    throw new Error("Erro na resposta do servidor");
+                }
+
+                const texto = await resposta.text();
+
+                const mensagemBot = document.createElement("p");
+                mensagemBot.textContent = texto;
+                mensagensChatbot.appendChild(mensagemBot);
+
+                mensagensChatbot.scrollTop = mensagensChatbot.scrollHeight;
+
+                if (opcao === "1") {
+    const cardapio = document.getElementById("cardapio");
+
+    if (cardapio) {
+        janelaChatbot.style.display = "none";
+        cardapio.scrollIntoView({
+            behavior: "smooth"
+        });
+    }
+}
+
+                if (opcao === "4") {
+                    janelaChatbot.style.display = "none";
+                }
+
+            } catch (erro) {
+                const mensagemErro = document.createElement("p");
+                mensagemErro.textContent =
+                    "Não foi possível conectar ao atendimento. Verifique se o servidor está ligado.";
+
+                mensagensChatbot.appendChild(mensagemErro);
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
