@@ -55,6 +55,6 @@ A finalização dos pedidos e o armazenamento no banco de dados estão disponív
 - Ano: 2026
 - Desenvolvimento: Projeto em equipe
 
-• Objetivo de aprendizado:
+• Objetivo de aprendizadp:
   
 Aplicar conhecimentos de programação, desenvolvimento web, banco de dados, engenharia de software e integração entre sistemas na construção de uma aplicação funcional.
